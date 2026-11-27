@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Me contacter – Gustave Vernier</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#d9dde5; --accent:#1f4fd1; --ok:#17803d; --err:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#f6f7f9; line-height:1.5; }
+  main { max-width: 640px; margin: 40px auto; padding: 32px; background:#fff; border:1px solid var(--line); border-radius:12px; }
+  a { color: var(--accent); }
+  h1 { margin: 12px 0 8px; font-size: 1.8rem; }
+  .intro { color: var(--muted); margin-bottom: 8px; }
+  ul.themes { margin: 4px 0 24px; padding-left: 20px; color: var(--muted); }
+  label { display:block; font-weight:600; margin: 16px 0 6px; }
+  .opt { font-weight:400; color:var(--muted); }
+  input, textarea, select { width:100%; padding:10px 12px; font: inherit; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  textarea { min-height: 140px; resize: vertical; }
+  .hint { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+  .row { display:flex; gap:12px; } .row > div { flex:1; }
+  button { margin-top: 24px; padding: 12px 20px; font: inherit; font-weight:600; color:#fff; background:var(--accent); border:0; border-radius:8px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor: wait; }
+  #statut { margin-top: 20px; padding: 12px 14px; border-radius: 8px; display:none; }
+  #statut.ok { display:block; background:#e8f5ec; color:var(--ok); }
+  #statut.err { display:block; background:#fdecea; color:var(--err); }
+</style>
+</head>
+<body>
+<main>
+  <a href="./index.html">← Retour au portfolio</a>
+  <h1>Me contacter</h1>
+  <p class="intro">Cette page accepte les demandes de cours, de coaching et les offres de CDD ou de CDI. Mes thèmes :</p>
+  <ul class="themes">
+    <li>Service en salle et au bar en restauration à fort volume</li>
+    <li>Coordination d'une petite équipe pendant le service</li>
+    <li>Anglais professionnel (Irlande, Australie)</li>
+    <li>Accompagnement de personnes en situation de handicap</li>
+    <li>Création de site web (HTML, GitHub Pages)</li>
+    <li>Excel (tableaux croisés, formules)</li>
+  </ul>
+
+  <form id="contact" novalidate>
+    <label for="nom">Nom et prénom</label>
+    <input id="nom" name="nom" type="text" required minlength="2" maxlength="80">
+
+    <label for="email">Votre e-mail</label>
+    <input id="email" name="email" type="email" required>
+
+    <label for="organisation">École ou entreprise <span class="opt">(facultatif)</span></label>
+    <input id="organisation" name="organisation" type="text" maxlength="120">
+
+    <label for="message">Votre demande</label>
+    <textarea id="message" name="message" required minlength="10" maxlength="1500"></textarea>
+
+    <div class="row">
+      <div>
+        <label for="date_souhaitee">Date souhaitée <span class="opt">(facultatif)</span></label>
+        <input id="date_souhaitee" name="date_souhaitee" type="date">
+        <div class="hint">Le créneau sert seulement pour une demande de coaching.</div>
+      </div>
+      <div>
+        <label for="heure_souhaitee">Heure souhaitée <span class="opt">(facultatif)</span></label>
+        <select id="heure_souhaitee" name="heure_souhaitee">
+          <option value=""></option>
+          <option value="09:00">09:00</option>
+          <option value="12:30">12:30</option>
+          <option value="17:00">17:00</option>
+          <option value="18:00">18:00</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="envoyer" type="submit">Envoyer</button>
+    <div id="statut" role="status" aria-live="polite"></div>
+  </form>
+</main>
+
+<script>
+  const URL_WEBHOOK = "https://gustavevernierr.app.n8n.cloud/webhook/contact-portfolio";
+  const form = document.getElementById("contact");
+  const bouton = document.getElementById("envoyer");
+  const statut = document.getElementById("statut");
+  const champs = ["nom", "email", "organisation", "message", "date_souhaitee", "heure_souhaitee"];
+
+  // Date minimum : aujourd'hui
+  const d = new Date();
+  document.getElementById("date_souhaitee").min =
+    d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+
+  function afficher(texte, type) {
+    statut.className = type;
+    statut.textContent = texte;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const corps = new URLSearchParams();
+    champs.forEach((c) => corps.append(c, form.elements[c].value.trim()));
+
+    bouton.disabled = true;
+    afficher("Envoi en cours…", "ok");
+    try {
+      const rep = await fetch(URL_WEBHOOK, { method: "POST", body: corps });
+      let data = null;
+      try { data = await rep.json(); } catch (_) {}
+
+      if (rep.status === 200 && data && data.ok) {
+        afficher((data.message || "Demande reçue.") + " Référence : " + data.reference, "ok");
+        form.reset();
+      } else if (rep.status === 400 && data) {
+        afficher(data.message || "Vérifiez les champs du formulaire.", "err");
+      } else {
+        afficher("L'envoi a échoué. Merci de réessayer plus tard.", "err");
+      }
+    } catch (err) {
+      afficher("L'envoi a échoué. Merci de réessayer plus tard.", "err");
+    } finally {
+      bouton.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
