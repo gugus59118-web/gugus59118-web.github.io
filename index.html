@@ -1,40 +1,274 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gustave Vernier – Portfolio</title>
-<style>
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2330;background:#f6f7f9;line-height:1.55}
-main{max-width:760px;margin:40px auto;padding:32px;background:#fff;border:1px solid #d9dde5;border-radius:12px}
-h1{margin:0 0 4px;font-size:2rem}h2{margin-top:32px;font-size:1.2rem;border-bottom:1px solid #d9dde5;padding-bottom:6px}
-.sub{color:#5b6475;margin:0}a{color:#1f4fd1}ul{padding-left:20px}li{margin:6px 0}
-.cta{display:inline-block;margin-top:12px;padding:10px 16px;background:#1f4fd1;color:#fff;border-radius:8px;text-decoration:none;font-weight:600}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14213d">
+  <meta name="description" content="Gustave Vernier, étudiant en L2 à l’ESDHEM – SKEMA Business School. Césure en Irlande et en Australie, projet supply chain.">
+  <title>Gustave Vernier · Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="contact.js" defer></script>
 </head>
 <body>
-<main>
-<h1>Gustave Vernier</h1>
-<p class="sub">Étudiant en 2e année à l'ESDHEM – SKEMA Business School (Lille)</p>
+  <a class="skip" href="#contenu">Aller au contenu</a>
 
-<h2>Expériences</h2>
-<ul>
-<li><strong>Grappa, Sydney (2026)</strong> : runner puis pass runner dans un restaurant italien à fort volume, coordination de 4 à 5 personnes par service.</li>
-<li><strong>L'Arche Irlande (2025)</strong> : accompagnement quotidien de personnes en situation de handicap mental.</li>
-<li><strong>Restauration en France et en Irlande</strong> : plus d'un an de service en salle et au bar.</li>
-<li><strong>L'Arche Lille Métropole</strong> : bénévole de longue date.</li>
-</ul>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#accueil" aria-label="Accueil"><span class="monogram">GV</span><span>Gustave Vernier</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projet">Projet</a>
+        <a href="#automatisation">Ce site</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<h2>Mes thèmes</h2>
-<ul>
-<li>Service en salle et au bar en restauration à fort volume</li>
-<li>Coordination d'une petite équipe pendant le service</li>
-<li>Anglais professionnel (Irlande, Australie)</li>
-<li>Accompagnement de personnes en situation de handicap</li>
-<li>Création de site web (HTML, GitHub Pages)</li>
-<li>Excel (tableaux croisés, formules)</li>
-</ul>
-<a class="cta" href="./contact.html">Me contacter : cours, coaching, recrutement</a>
-</main>
+  <main id="contenu">
+    <!-- ACCUEIL -->
+    <section id="accueil" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">L2 · ESDHEM – SKEMA Business School · Lille</p>
+          <h1>Du coup de feu en salle<br>à la <em>supply chain</em>.</h1>
+          <p class="lead">J’ai 20 ans, j’étudie le management à Lille et j’ai passé une année de césure sur le terrain : accompagnement de personnes en situation de handicap en Irlande, puis service en restaurant à Sydney. J’en retiens une chose : un flux qui tourne bien, c’est d’abord des gens bien coordonnés.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contact">Proposer un échange</a>
+            <a class="btn btn-ghost" href="#parcours">Voir mon parcours</a>
+          </div>
+        </div>
+
+        <figure class="route-card" aria-label="Itinéraire de ma césure : Lille, Irlande, Sydney, retour à Lille">
+          <div class="ticket-head">
+            <span>Césure 2025 – 2026</span>
+            <span class="ticket-id">GV-2526</span>
+          </div>
+          <svg class="route-map" viewBox="0 0 400 220" role="img" aria-hidden="true">
+            <path class="route-path" d="M110 60 Q 70 30 40 80 C 140 -10, 320 30, 330 170" />
+            <circle class="stop" cx="110" cy="60" r="7" />
+            <circle class="stop" cx="40" cy="80" r="7" />
+            <circle class="stop stop-far" cx="330" cy="170" r="9" />
+            <text x="122" y="56">Lille</text>
+            <text x="10" y="104">Irlande</text>
+            <text x="300" y="200">Sydney</text>
+          </svg>
+          <ol class="legs">
+            <li><span class="leg-date">31 août – 28 déc. 2025</span><strong>L’Arche Irlande</strong><span>Accompagnement au quotidien</span></li>
+            <li><span class="leg-date">15 janv. – 14 juil. 2026</span><strong>Grappa, Sydney</strong><span>Runner puis pass runner</span></li>
+            <li><span class="leg-date">Sept. 2026</span><strong>Retour à Lille</strong><span>L2 ESDHEM – SKEMA</span></li>
+          </ol>
+        </figure>
+      </div>
+
+      <div class="wrap facts" role="list">
+        <div role="listitem"><strong>2</strong><span>pays de césure</span></div>
+        <div role="listitem"><strong>4–5</strong><span>personnes coordonnées par service</span></div>
+        <div role="listitem"><strong>3</strong><span>langues de travail</span></div>
+        <div role="listitem"><strong>2027</strong><span>concours AST visé</span></div>
+      </div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section id="parcours" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">01 · Parcours</p>
+          <h2>Ce que j’ai fait, dans l’ordre.</h2>
+        </header>
+
+        <ol class="timeline">
+          <li>
+            <time>Sept. 2026 – aujourd’hui</time>
+            <div>
+              <h3>Licence 2 · ESDHEM – SKEMA Business School</h3>
+              <p>Management, macroéconomie, comptabilité analytique, programmation linéaire, informatique et IA. Préparation des concours d’entrée en Grande École.</p>
+            </div>
+          </li>
+          <li>
+            <time>Janv. – juil. 2026</time>
+            <div>
+              <h3>Runner puis pass runner · Grappa, Sydney</h3>
+              <p>Restaurant italien à fort volume dans le quartier de The Rocks. Au passe, je faisais le lien entre la cuisine et la salle et je coordonnais 4 à 5 personnes par service pour que chaque assiette parte à temps.</p>
+              <ul class="tags"><li>Rythme</li><li>Coordination</li><li>Anglais au quotidien</li></ul>
+            </div>
+          </li>
+          <li>
+            <time>Août – déc. 2025</time>
+            <div>
+              <h3>Assistant · L’Arche Irlande</h3>
+              <p>Quatre mois à vivre et travailler aux côtés de personnes avec un handicap mental lourd : routines quotidiennes, soins, activités. Une école de patience et d’attention.</p>
+              <ul class="tags"><li>Écoute</li><li>Fiabilité</li><li>Vie en communauté</li></ul>
+            </div>
+          </li>
+          <li>
+            <time>Avant la césure</time>
+            <div>
+              <h3>L1 ESDHEM · Stages et restauration</h3>
+              <p>Stage de deux mois en design marketing chez Register, stage découverte chez Decathlon, et plus d’un an de service dans deux restaurants à fort volume en France.</p>
+            </div>
+          </li>
+          <li>
+            <time>Depuis longtemps</time>
+            <div>
+              <h3>Bénévole · L’Arche Lille Métropole</h3>
+              <p>Un engagement de long terme, à l’origine de mon départ en Irlande.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- COMPETENCES -->
+    <section id="competences" class="section section-tint">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">02 · Compétences</p>
+          <h2>Ce que je sais faire.</h2>
+        </header>
+
+        <div class="skills">
+          <article class="skill">
+            <span class="skill-num">A</span>
+            <h3>Coordonner sous pression</h3>
+            <p>Prioriser, communiquer vite et clairement, garder une équipe synchronisée quand tout arrive en même temps.</p>
+          </article>
+          <article class="skill">
+            <span class="skill-num">B</span>
+            <h3>Travailler avec l’humain</h3>
+            <p>Accompagnement de personnes vulnérables, service client exigeant : savoir écouter avant d’agir.</p>
+          </article>
+          <article class="skill">
+            <span class="skill-num">C</span>
+            <h3>Automatiser simplement</h3>
+            <p>Workflows n8n et Zapier, agents IA, sites statiques publiés sur GitHub Pages. Ce site en est l’exemple.</p>
+          </article>
+        </div>
+
+        <div class="languages">
+          <h3>Langues</h3>
+          <ul>
+            <li><span lang="fr">Français</span><em>Langue maternelle</em></li>
+            <li><span lang="en">English</span><em>Professionnel · TOEIC 765 (2026), six mois en Australie</em></li>
+            <li><span lang="es">Español</span><em>Scolaire, en cours d’approfondissement</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJET -->
+    <section id="projet" class="section">
+      <div class="wrap project">
+        <div>
+          <p class="kicker">03 · Projet professionnel</p>
+          <h2>Cap sur la supply chain.</h2>
+          <p class="lead dark">Au passe, j’ai vu comment un retard de quelques minutes se propage dans toute une salle. La supply chain, c’est la même logique à l’échelle d’une entreprise. Je veux en faire mon métier, idéalement dans les vins et spiritueux.</p>
+        </div>
+        <ol class="steps">
+          <li><span>2027</span><div><strong>Concours AST 1</strong><p>Intégrer le Programme Grande École de SKEMA en L3.</p></div></li>
+          <li><span>M1</span><div><strong>Programme Grande École</strong><p>Consolider les fondamentaux : opérations, achats, finance.</p></div></li>
+          <li><span>M2</span><div><strong>MSc Global Supply Chain Management &amp; Procurement</strong><p>Le programme qui correspond le mieux à mon projet.</p></div></li>
+          <li><span>Ensuite</span><div><strong>Piloter des chaînes logistiques</strong><p>Évoluer vers la direction supply chain d’un groupe international.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- AUTOMATISATION -->
+    <section id="automatisation" class="section section-dark">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">04 · Sous le capot</p>
+          <h2>Ce formulaire est un workflow n8n.</h2>
+          <p class="section-intro">Projet réalisé dans le cours Informatique 3 (IA). Quand vous envoyez une demande, voici ce qui se passe en quelques secondes :</p>
+        </header>
+        <ol class="flow">
+          <li><span class="flow-icon" aria-hidden="true">✉</span><strong>Formulaire</strong><p>Site statique sur GitHub Pages, envoi en JSON.</p></li>
+          <li><span class="flow-icon" aria-hidden="true">⚡</span><strong>Webhook</strong><p>n8n reçoit la demande et lui attribue une référence.</p></li>
+          <li><span class="flow-icon" aria-hidden="true">✓</span><strong>Validation</strong><p>Nom, e-mail, message et créneau sont vérifiés.</p></li>
+          <li><span class="flow-icon" aria-hidden="true">◎</span><strong>Agent IA</strong><p>Il consulte mon agenda et réserve le créneau s’il est libre.</p></li>
+          <li><span class="flow-icon" aria-hidden="true">▦</span><strong>Google Sheets</strong><p>La demande est enregistrée pour le suivi.</p></li>
+          <li><span class="flow-icon" aria-hidden="true">➜</span><strong>Gmail</strong><p>Une réponse part par e-mail.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- HORS COURS -->
+    <section id="hors-cours" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">05 · En dehors des cours</p>
+          <h2>Ce qui me fait avancer.</h2>
+        </header>
+        <div class="hobbies">
+          <article><h3>Course à pied</h3><p>Objectif : le marathon de Lille 2027 en moins de 3 heures.</p></article>
+          <article><h3>Tennis &amp; planche à voile</h3><p>Des sports où l’on ne compte que sur soi.</p></article>
+          <article><h3>Trompette</h3><p>Huit ans de pratique, de 8 à 16 ans.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="wrap contact-grid">
+        <header>
+          <p class="kicker">06 · Contact</p>
+          <h2>Un stage, un projet,<br>une question&nbsp;?</h2>
+          <p class="section-intro">Laissez un message et, si vous le souhaitez, proposez un créneau d’échange. Il sera vérifié dans mon agenda et vous recevrez une réponse par e-mail.</p>
+          <p class="status-pill" id="workflow-note">Formulaire relié à n8n</p>
+        </header>
+
+        <form id="demande" novalidate>
+          <div class="row">
+            <label>Nom complet
+              <input id="nom" name="nom" autocomplete="name" minlength="3" maxlength="79" required>
+            </label>
+            <label>Adresse e-mail
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+          </div>
+          <label>Entreprise ou école <span class="optional">facultatif</span>
+            <input id="organisation" name="organisation" autocomplete="organization" maxlength="119">
+          </label>
+          <label>Votre message
+            <textarea id="message" name="message" rows="5" minlength="11" maxlength="1499" placeholder="L’objet de votre demande en quelques lignes…" required></textarea>
+            <span class="counter" id="compteur" aria-live="polite">0 / 1499</span>
+          </label>
+
+          <fieldset>
+            <legend>Créneau d’échange <span class="optional">facultatif</span></legend>
+            <div class="row">
+              <label>Date
+                <input id="date_souhaitee" name="date_souhaitee" type="date">
+              </label>
+              <label>Heure
+                <select id="heure_souhaitee" name="heure_souhaitee">
+                  <option value="">Choisir</option>
+                  <option value="09:00">09 h 00</option>
+                  <option value="12:30">12 h 30</option>
+                  <option value="17:00">17 h 00</option>
+                  <option value="18:00">18 h 00</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn-primary btn-block" id="envoyer">Envoyer ma demande</button>
+          <p id="retour" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Gustave Vernier</span>
+      <span>Site statique · GitHub Pages · n8n</span>
+      <a href="#accueil">Haut de page ↑</a>
+    </div>
+  </footer>
 </body>
 </html>
