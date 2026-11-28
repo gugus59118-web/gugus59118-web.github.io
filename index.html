@@ -22,7 +22,7 @@
       <nav aria-label="Navigation principale">
         <a href="#parcours">Parcours</a>
         <a href="#competences">Compétences</a>
-        <a href="#projet">Projet</a>
+        <a href="#prestations">Prestations</a>
         <a href="#automatisation">Ce site</a>
         <a class="nav-cta" href="#contact">Contact</a>
       </nav>
@@ -160,11 +160,45 @@
       </div>
     </section>
 
+    <!-- PRESTATIONS -->
+    <section id="prestations" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">03 · Prestations</p>
+          <h2>Comment je peux vous aider.</h2>
+          <p class="section-intro">Des accompagnements à la séance, en présentiel à Lille ou en visio, pour lycéens et étudiants.</p>
+        </header>
+        <div class="services">
+          <article class="service">
+            <span class="service-icon" aria-hidden="true">✦</span>
+            <h3>Coaching orientation &amp; césure</h3>
+            <p>Clarifier un projet d’études, préparer un oral d’admission ou organiser une année de césure à l’étranger : objectifs, étapes, démarches.</p>
+            <a href="#contact" data-service="Coaching">Demander un coaching →</a>
+          </article>
+          <article class="service">
+            <span class="service-icon" aria-hidden="true">◈</span>
+            <h3>Cours de langue</h3>
+            <p>Anglais : conversation, aisance à l’oral, préparation au TOEIC. Français : expression écrite et orale. Séances construites à partir de vos objectifs.</p>
+            <a href="#contact" data-service="Cours de langue">Demander un cours →</a>
+          </article>
+          <article class="service">
+            <span class="service-icon" aria-hidden="true">∑</span>
+            <h3>Soutien scolaire · Bac</h3>
+            <p>Philosophie : méthode de la dissertation et de l’explication de texte. Mathématiques : reprise du cours et entraînement sur exercices.</p>
+            <div class="service-links">
+              <a href="#contact" data-service="Soutien scolaire - philosophie">Philosophie →</a>
+              <a href="#contact" data-service="Soutien scolaire - mathématiques">Mathématiques →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJET -->
-    <section id="projet" class="section">
+    <section id="projet" class="section section-tint">
       <div class="wrap project">
         <div>
-          <p class="kicker">03 · Projet professionnel</p>
+          <p class="kicker">04 · Projet professionnel</p>
           <h2>Cap sur la supply chain.</h2>
           <p class="lead dark">Au passe, j’ai vu comment un retard de quelques minutes se propage dans toute une salle. La supply chain, c’est la même logique à l’échelle d’une entreprise. Je veux en faire mon métier, idéalement dans les vins et spiritueux.</p>
         </div>
@@ -181,7 +215,7 @@
     <section id="automatisation" class="section section-dark">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">04 · Sous le capot</p>
+          <p class="kicker">05 · Sous le capot</p>
           <h2>Ce formulaire est un workflow n8n.</h2>
           <p class="section-intro">Projet réalisé dans le cours Informatique 3 (IA). Quand vous envoyez une demande, voici ce qui se passe en quelques secondes :</p>
         </header>
@@ -200,7 +234,7 @@
     <section id="hors-cours" class="section">
       <div class="wrap">
         <header class="section-head">
-          <p class="kicker">05 · En dehors des cours</p>
+          <p class="kicker">06 · En dehors des cours</p>
           <h2>Ce qui me fait avancer.</h2>
         </header>
         <div class="hobbies">
@@ -215,9 +249,9 @@
     <section id="contact" class="section contact">
       <div class="wrap contact-grid">
         <header>
-          <p class="kicker">06 · Contact</p>
-          <h2>Un stage, un projet,<br>une question&nbsp;?</h2>
-          <p class="section-intro">Laissez un message et, si vous le souhaitez, proposez un créneau d’échange. Il sera vérifié dans mon agenda et vous recevrez une réponse par e-mail.</p>
+          <p class="kicker">07 · Contact</p>
+          <h2>Un cours, un coaching,<br>un stage&nbsp;?</h2>
+          <p class="section-intro">Choisissez une prestation, décrivez votre besoin et, si vous le souhaitez, proposez un créneau. Il sera vérifié dans mon agenda et vous recevrez une réponse par e-mail.</p>
           <p class="status-pill" id="workflow-note">Formulaire relié à n8n</p>
         </header>
 
@@ -233,6 +267,25 @@
           <label>Entreprise ou école <span class="optional">facultatif</span>
             <input id="organisation" name="organisation" autocomplete="organization" maxlength="119">
           </label>
+          <div class="row">
+            <label>Prestation souhaitée
+              <select id="prestation" name="prestation" required>
+                <option value="">Choisir</option>
+                <option>Coaching</option>
+                <option>Cours de langue</option>
+                <option>Soutien scolaire - philosophie</option>
+                <option>Soutien scolaire - mathématiques</option>
+                <option>Autre demande</option>
+              </select>
+            </label>
+            <label id="champ-langue" hidden>Langue
+              <select id="langue" name="langue" disabled>
+                <option value="">Choisir</option>
+                <option>Anglais</option>
+                <option>Français</option>
+              </select>
+            </label>
+          </div>
           <label>Votre message
             <textarea id="message" name="message" rows="5" minlength="11" maxlength="1499" placeholder="L’objet de votre demande en quelques lignes…" required></textarea>
             <span class="counter" id="compteur" aria-live="polite">0 / 1499</span>

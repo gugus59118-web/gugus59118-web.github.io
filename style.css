@@ -111,6 +111,17 @@ h3 { font-size: 1.12rem; line-height: 1.3; font-weight: 600; }
 .languages li span { font: 400 1.3rem var(--serif); }
 .languages em { font-style: normal; color: var(--muted); font-size: .92rem; text-align: right; }
 
+/* Services */
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.service { display: flex; flex-direction: column; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; transition: border-color .15s, transform .15s; }
+.service:hover { border-color: var(--accent); transform: translateY(-2px); }
+.service-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 1.2rem; margin-bottom: 18px; }
+.service p { color: var(--muted); margin: 8px 0 20px; }
+.service a { margin-top: auto; font-weight: 600; color: var(--accent); text-decoration: none; }
+.service a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.service-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 18px; }
+[hidden] { display: none !important; }
+
 /* Project */
 .project { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
 .steps { list-style: none; padding: 0; display: grid; gap: 12px; }
@@ -168,7 +179,7 @@ legend { font-size: .88rem; font-weight: 600; padding: 0 6px; }
 @media (max-width: 860px) {
   .hero-grid, .project, .contact-grid { grid-template-columns: 1fr; }
   .route-card { transform: none; max-width: 520px; }
-  .skills, .hobbies { grid-template-columns: 1fr; }
+  .skills, .hobbies, .services { grid-template-columns: 1fr; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .languages { grid-template-columns: 1fr; gap: 12px; }
   nav a:not(.nav-cta) { display: none; }

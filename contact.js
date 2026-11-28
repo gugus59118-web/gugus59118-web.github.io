@@ -1,6 +1,6 @@
 // Formulaire de contact -> Webhook n8n.
 // Champs envoyés (lus par le nœud "Preparer") :
-// nom, email, organisation, message, date_souhaitee (AAAA-MM-JJ), heure_souhaitee (09:00 | 12:30 | 17:00 | 18:00)
+// nom, email, organisation, prestation, langue (si cours de langue), message, date_souhaitee (AAAA-MM-JJ), heure_souhaitee (09:00 | 12:30 | 17:00 | 18:00)
 const form = document.querySelector("#demande");
 const button = document.querySelector("#envoyer");
 const status = document.querySelector("#retour");
@@ -9,6 +9,27 @@ const message = document.querySelector("#message");
 const counter = document.querySelector("#compteur");
 const dateInput = document.querySelector("#date_souhaitee");
 const hourInput = document.querySelector("#heure_souhaitee");
+const service = document.querySelector("#prestation");
+const languageField = document.querySelector("#champ-langue");
+const language = document.querySelector("#langue");
+
+// Le champ "Langue" n'apparaît que pour un cours de langue.
+function updateLanguageField() {
+  const needsLanguage = service.value === "Cours de langue";
+  languageField.hidden = !needsLanguage;
+  language.disabled = !needsLanguage;
+  language.required = needsLanguage;
+}
+service.addEventListener("change", updateLanguageField);
+updateLanguageField();
+
+// Les liens des cartes "Prestations" pré-remplissent le formulaire.
+for (const link of document.querySelectorAll("[data-service]")) {
+  link.addEventListener("click", () => {
+    service.value = link.dataset.service;
+    updateLanguageField();
+  });
+}
 
 function safeEndpoint(value) {
   try {
@@ -45,6 +66,8 @@ function validate(data) {
 
   if (data.nom.length < 3) flag("nom", "indiquez votre nom complet");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) flag("email", "vérifiez votre adresse e-mail");
+  if (!data.prestation) flag("prestation", "choisissez une prestation");
+  if (data.prestation === "Cours de langue" && !data.langue) flag("langue", "choisissez la langue du cours");
   if (data.message.length < 11) flag("message", "votre message doit faire au moins 11 caractères");
   if (Boolean(data.date_souhaitee) !== Boolean(data.heure_souhaitee)) {
     flag(data.date_souhaitee ? "heure_souhaitee" : "date_souhaitee", "choisissez à la fois une date et une heure, ou aucune des deux");
@@ -61,6 +84,8 @@ form.addEventListener("submit", async (event) => {
     nom: (raw.nom || "").trim(),
     email: (raw.email || "").trim().toLowerCase(),
     organisation: (raw.organisation || "").trim(),
+    prestation: raw.prestation || "",
+    langue: raw.langue || "",
     message: (raw.message || "").trim(),
     date_souhaitee: raw.date_souhaitee || "",
     heure_souhaitee: raw.heure_souhaitee || "",
@@ -97,6 +122,7 @@ form.addEventListener("submit", async (event) => {
       return;
     }
     form.reset();
+    updateLanguageField();
     counter.textContent = "0 / 1499";
     const ref = body.reference ? " (référence " + body.reference + ")" : "";
     setStatus((body.message || "Merci, votre demande a bien été transmise.") + ref, "ok");
